@@ -22,14 +22,14 @@
 <img src="./image/DVD.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
 
 
-<b>01_winBGIm_DVD</b>
+<b>01_winBGIm_DVD</b><br/>
 經典 DVD 標誌碰撞模擬
 </td>
 <td align="center" width="50%">
 <img src="./image/snake.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
 
 
-<b>02 & 03_AI_Snake</b>
+<b>02 & 03_AI_Snake</b><br/>
 遺傳演算法與類神經網路訓練展示
 </td>
 </tr>
@@ -38,14 +38,14 @@
 <img src="./image/playground.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
 
 
-<b>04_openGL_playground</b>
+<b>04_openGL_playground</b><br/>
 3D 渲染環境與自由移動相機
 </td>
 <td align="center" width="50%">
 <img src="./image/robot.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
 
 
-<b>05_openGL_robot</b>
+<b>05_openGL_robot</b><br/>
 機器人控制系統
 </td>
 </tr>
@@ -95,6 +95,7 @@ mkdir lib && cd lib
 
 ### 圖形框架 (Graphics Frameworks)
 - winBGIm64 (01_winBGIm_DVD/02_winBGIm_Snake)
+
     [github - winBGIm64](https://github.com/ahmedshakill/WinBGIm-64)
     ``` bash
     cd computer-graphics/lib
@@ -105,6 +106,7 @@ mkdir lib && cd lib
     ```
 
 - SFML (03_SFML_Snake)
+
     [github - SFML](https://github.com/sfml/sfml)
     ``` bash
     cd computer-graphics/lib
@@ -114,6 +116,7 @@ mkdir lib && cd lib
 
 ### openGL 核心工具與數學庫
 - GLAD
+
     [github - GLAD](https://github.com/dav1dde/glad)
     ``` bash
     cd computer-graphics/lib
@@ -122,6 +125,7 @@ mkdir lib && cd lib
     ```
 
 - GLFW
+
     [github - GLFW](https://github.com/glfw/glfw)
     ``` bash
     cd computer-graphics/lib
@@ -130,6 +134,7 @@ mkdir lib && cd lib
     ```
 
 - Eigen
+
     [github - Eigen](https://gitlab.com/libeigen/eigen)
     ``` bash
     cd computer-graphics/lib
@@ -137,6 +142,7 @@ mkdir lib && cd lib
     ```
 
 - GLM
+
     [github - GLM](https://github.com/g-truc/glm)
     ``` bash
     cd computer-graphics/lib
@@ -148,6 +154,7 @@ mkdir lib && cd lib
 
 ### 模型載入
 - Assimp
+
     [github - Assimp](https://github.com/assimp/assimp)
     ``` bash
     cd computer-graphics/lib
@@ -159,6 +166,7 @@ mkdir lib && cd lib
     ```
 
 - stb-image
+
     [github - stb](https://github.com/nothings/stb)
     ``` bash
     cd computer-graphics/lib
@@ -167,6 +175,7 @@ mkdir lib && cd lib
 
 ### 使用者介面(UI)
 - ImGui
+
     [github - ImGui](https://github.com/ocornut/imgui)
     ``` bash
     cd computer-graphics/lib
@@ -196,6 +205,7 @@ msbuild /p:Configuration=Release /p:Platform=x64
 
 ### 04_openGL_playground (MinGW)
 本專案為學習現代 OpenGL 的基礎練習，主要參考以下教學清單進行實作：
+
 教學來源：[YouTube - OpenGL Course](
 https://youtube.com/playlist?list=PL0luF_aDUOooIB56NOFVTS4ahMzBHS_6z&si=HbTzbOTwmQavmhsH)
 ``` bash
