@@ -14,6 +14,10 @@
 5. **05_openGL_robot**
    - 機器人控制系統，整合模型載入、 ImGui UI 界面與16軸關節根據使用者拖拉角度顯示實時模型姿勢
    - **注意：由於 `model_Robot` 3D 模型非本人原創，基於版權考量，本倉儲不提供模型檔案**
+6. **06_openGL_car**
+   - 車載機械手臂控制系統，整合模型載入、 ImGui UI 界面與4軸關節根據使用者拖拉角度顯示實時模型姿勢
+   - **注意：由於 `model_Robot` 3D 模型非本人原創，基於版權考量，本倉儲不提供模型檔案**
+
 
 ## 成果展示 (Screenshots)
 <table align="center">
@@ -21,32 +25,41 @@
 <td align="center" width="50%">
 <img src="./image/DVD.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
 
-
 <b>01_winBGIm_DVD</b><br/>
 經典 DVD 標誌碰撞模擬
 </td>
+
 <td align="center" width="50%">
 <img src="./image/snake.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
-
 
 <b>02 & 03_AI_Snake</b><br/>
 遺傳演算法與類神經網路訓練展示
 </td>
 </tr>
+
 <tr>
 <td align="center" width="50%">
 <img src="./image/playground.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
 
-
 <b>04_openGL_playground</b><br/>
 3D 渲染環境與自由移動相機
 </td>
+
 <td align="center" width="50%">
 <img src="./image/robot.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
 
-
 <b>05_openGL_robot</b><br/>
 機器人控制系統
+</td>
+</tr>
+
+<tr>
+<td align="center" width="50%">
+<img src="./image/car.gif" style="width:100%; height:250px; object-fit: cover; border-radius: 8px;" />
+
+
+<b>06_openGL_car</b><br/>
+車子控制系統
 </td>
 </tr>
 </table>
@@ -64,7 +77,7 @@ curl -L -O https://github.com/brechtsanders/winlibs_mingw/releases/download/15.2
 
 **注意：** 下載後請解壓縮並將 `bin` 目錄加入系統的環境變數 `PATH` 中。
 
-### 2. Visual Studio 環境 (適用於 Project 03, 05)
+### 2. Visual Studio 環境 (適用於 Project 03, 05, 06)
    - 需安裝 **Visual Studio 2022** 或更高版本
    - 安裝時請勾選 「使用 C++ 的桌面開發」 (Desktop development with C++)，以取得 MSVC 編譯器、Windows SDK 及 CMake 工具
 
@@ -84,13 +97,13 @@ GLAD 需要 Python 環境來生成 OpenGL 載入器。
 | :--- | :--- | :--- |
 | **Operating System** | Windows 11 (64-bit) | - |
 | **MinGW-w64** | GCC 15.2.0 (winlibs) | 支援最新 C++ 標準 |
-| **Visual Studio** | VS 2022 (v17.14.7) | 用於 Project 03, 05 |
+| **Visual Studio** | VS 2022 (v17.14.7) | 用於 Project 03, 05, 06 |
 | **Python** | 3.12.2 | 用於 GLAD2 生成器 |
 
 ## 依賴庫安裝 (Library Setup)
 請先在專案根目錄建立 `lib` 資料夾，所有的第三方庫將存放於此：
 ```bash
-mkdir lib && cd lib
+mkdir -p ./lib
 ```
 
 ### 圖形框架 (Graphics Frameworks)
@@ -244,5 +257,36 @@ cd ./x64/Release
 .\RobotControlSystem.exe
 ```
 
+### 06_openGL_car (Visual Studio)
+``` bash
+cd computer-graphics
+
+# 建立目標目錄
+mkdir -p ./06_openGL_car/RobotControlSystem/LIB
+
+# 複製 stb_image
+cp ./lib/stb/stb_image.h ./06_openGL_car/RobotControlSystem/LIB/
+
+# 複製 ImGui 核心檔案
+cp ./lib/imgui/*.h ./06_openGL_car/RobotControlSystem/LIB/
+cp ./lib/imgui/*.cpp ./06_openGL_car/RobotControlSystem/LIB/
+
+# 複製 ImGui Backends (GLFW & OpenGL3)
+cp ./lib/imgui/backends/imgui_impl_glfw.cpp ./06_openGL_car/RobotControlSystem/LIB/
+cp ./lib/imgui/backends/imgui_impl_glfw.h ./06_openGL_car/RobotControlSystem/LIB/
+cp ./lib/imgui/backends/imgui_impl_opengl3.cpp ./06_openGL_car/RobotControlSystem/LIB/
+cp ./lib/imgui/backends/imgui_impl_opengl3.h ./06_openGL_car/RobotControlSystem/LIB/
+cp ./lib/imgui/backends/imgui_impl_opengl3_loader.h ./06_openGL_car/RobotControlSystem/LIB/
+
+## 編譯專案
+cd 06_openGL_car
+"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
+msbuild /p:Configuration=Release /p:Platform=x64
+cp -r ./RobotControlSystem/Shader ./x64/Release
+cp -r ./RobotControlSystem/model_Robot ./x64/Release
+cd ./x64/Release
+.\RobotControlSystem.exe
+```
+
 ## 聲明 (Notice)
-* **模型版權**：`05_openGL_robot` 專案中所使用的機器人 3D 模型檔案為外部資源，並非本人創作，故不包含在倉儲中。使用者需自行準備相容之模型檔案進行測試。
+* **模型版權**：`05_openGL_robot`/`06_openGL_car` 專案中所使用的 3D 模型檔案為外部資源，並非本人創作，故不包含在倉儲中。使用者需自行準備相容之模型檔案進行測試。

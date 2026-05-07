@@ -4,6 +4,7 @@
 .vs/
 *.suo
 *.user
+*.aps
 *.userosscache
 *.sln.doccache
 lib/
